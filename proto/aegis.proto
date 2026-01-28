@@ -1,0 +1,25 @@
+syntax = "proto3";
+package aegis;
+
+service AegisInternal {
+    rpc ReportAnomaly (AnomalyReport) returns (AegisResponse);
+    rpc Heartbeat (NodeStats) returns (AegisResponse);
+}
+
+message AnomalyReport {
+    string node_id = 1;
+    string source_ip = 2;
+    string reason = 3; //reason text
+    uint32 severity = 4; //security level
+}
+
+message NodeStats {
+    string node_id = 1;
+    uint64 current_pps = 2;
+    uint64 blocked_count = 3;
+}
+
+message AegisResponse {
+    bool success = 1;
+    string message = 2;
+}
